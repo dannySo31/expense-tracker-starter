@@ -21,10 +21,17 @@ No test framework is set up yet, so there's no test command.
 ## Architecture
 
 - Built with Vite and React 19, in plain JavaScript/JSX (no TypeScript), with no router, state library or backend.
-- The whole app is one component, `src/App.jsx`. It holds all state in `useState`: the transactions list (hard-coded seed data, not saved anywhere, so it resets on reload), the add-transaction form fields and the two filter selects. Totals, balance and the filtered list are worked out from that state on every render.
-- The category list is hard-coded in `App.jsx` and used by both the add form and the category filter.
-- Styling: global styles are in `src/index.css`, component styles in `src/App.css` (plain CSS classes such as `summary-card`, `income-amount` and `expense-amount`).
+- `src/App.jsx` is the parent. It owns the transactions list in `useState` (hard-coded seed data, not saved anywhere, so it resets on reload) and an `addTransaction` function, and renders three child components from `src/components/`:
+  - `Summary.jsx`: takes `transactions` and works out income, expense and balance totals on every render.
+  - `TransactionForm.jsx`: keeps its own form field state, builds the new transaction (id, today's date) on submit and passes it to the `onAdd` prop.
+  - `TransactionList.jsx`: takes `transactions`, keeps its own type and category filter state, and renders the filtered table.
+- State lives where it's used: only the transactions list is shared, so it's the only state in `App`. Form fields and filters stay local to their components.
+- The category list is a module-level constant in `App.jsx`, passed as the `categories` prop to both the form and the list.
+- Styling: global styles are in `src/index.css`, component styles in `src/App.css` (plain CSS classes such as `summary-card`, `income-amount` and `expense-amount`). The components use those class names; there are no per-component stylesheets.
 
-## Known data-model gotcha
+## Data model
 
-Transaction `amount` values are stored as **strings**, both in the seed data and when the form input adds a new transaction. The totals use `reduce((sum, t) => sum + t.amount, 0)`, so the numbers get joined together as text instead of added up. Any fix or new feature that does arithmetic on amounts has to turn them into numbers first.
+A transaction is `{ id, description, amount, type, category, date }`:
+- `amount` is a **number**. The form input gives a string, so `TransactionForm` converts it with `Number()` before saving. Keep amounts numeric, or totals turn into joined-up text again.
+- `type` is `"income"` or `"expense"`; `date` is a `YYYY-MM-DD` string.
+- The "Freelance Work" seed entry is `type: "expense"` with category `salary`, which looks wrong but hasn't been changed.
