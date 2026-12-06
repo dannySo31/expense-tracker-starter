@@ -21,10 +21,10 @@ No test framework is set up yet, so there's no test command.
 ## Architecture
 
 - Built with Vite and React 19, in plain JavaScript/JSX (no TypeScript), with no router, state library or backend.
-- `src/App.jsx` is the parent. It owns the transactions list in `useState` (hard-coded seed data, not saved anywhere, so it resets on reload) and an `addTransaction` function, and renders three child components from `src/components/`:
+- `src/App.jsx` is the parent. It owns the transactions list in `useState` (hard-coded seed data, not saved anywhere, so it resets on reload) and the `addTransaction` and `deleteTransaction` functions, and renders three child components from `src/components/`:
   - `Summary.jsx`: takes `transactions` and works out income, expense and balance totals on every render.
   - `TransactionForm.jsx`: keeps its own form field state, builds the new transaction (id, today's date) on submit and passes it to the `onAdd` prop.
-  - `TransactionList.jsx`: takes `transactions`, keeps its own type and category filter state, and renders the filtered table.
+  - `TransactionList.jsx`: takes `transactions`, keeps its own type and category filter state, and renders the filtered table. Each row has a Delete button (`.delete-btn`) that asks for confirmation with `window.confirm`, then calls the `onDelete` prop with the transaction's id.
 - State lives where it's used: only the transactions list is shared, so it's the only state in `App`. Form fields and filters stay local to their components.
 - The category list is a module-level constant in `App.jsx`, passed as the `categories` prop to both the form and the list.
 - Styling: global styles are in `src/index.css`, component styles in `src/App.css` (plain CSS classes such as `summary-card`, `income-amount` and `expense-amount`). The components use those class names; there are no per-component stylesheets.
