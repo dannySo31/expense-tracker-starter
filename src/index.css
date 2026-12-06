@@ -1,11 +1,57 @@
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+:root {
+  --paper: #eef2ef;
+  --surface: #ffffff;
+  --ink: #1d2a24;
+  --ink-muted: #5c6b64;
+  --line: #d6ddd8;
+  --line-soft: #e6ebe7;
+  --note: #0f3d2e;
+  --note-hover: #17513e;
+  --note-ink: #e8f3ec;
+  --note-muted: #a9c7b7;
+  --mint: #9fe0bf;
+  --income: #17784c;
+  --expense: #b3372f;
+  --overspent: #ffb4a8;
+  --focus: #1f6f50;
+
+  font-family: "Schibsted Grotesk", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background-color: #ffffff;
-  color: #333;
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
